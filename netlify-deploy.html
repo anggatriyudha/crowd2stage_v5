@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowd2Stage - From Crowd Demand to Live Stage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #111827;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 20px;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #374151;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            color: #6b7280;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 15px;
+        }
+        
+        .feature-text {
+            color: #374151;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .feature-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        .feature-list li::before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.3);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #374151 0%, #6b7280 100%);
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%);
+        }
+        
+        .process {
+            text-align: center;
+            margin: 60px 0;
+        }
+        
+        .process-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 40px;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #db2777 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .step-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        
+        .step-text {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+        
+        .revenue {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 50px 30px;
+            border-radius: 20px;
+            margin: 50px 0;
+            border: 1px solid #bae6fd;
+        }
+        
+        .revenue-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 30px;
+        }
+        
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .revenue-item {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .revenue-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .revenue-item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        
+        .revenue-item-text {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .cta {
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 50%, #db2777 100%);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .cta-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .cta-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #6b7280;
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 10px;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .process-title {
+                font-size: 2rem;
+            }
+            
+            .revenue-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .feature-card {
+                padding: 20px;
+            }
+            
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .revenue-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">Crowd2Stage</h1>
+            <p class="tagline">From Crowd Demand to Live Stage</p>
+            <p class="description">AI-powered platform that turns crowd requests into live performances through demand aggregation and smart matching</p>
+        </header>
+
+        <section class="features">
+            <div class="feature-card">
+                <h2 class="feature-title">🎯 For Fans & Customers</h2>
+                <p class="feature-text">Request your dream artist and join other fans with similar interests. Pay only a small deposit to secure your spot - we handle the rest!</p>
+                <ul class="feature-list">
+                    <li>Concert experiences (K-pop, Rock, Jazz, EDM)</li>
+                    <li>Festival gatherings and music events</li>
+                    <li>Conference and speaking events</li>
+                    <li>Cultural celebrations and performances</li>
+                    <li>Sports tournaments and competitions</li>
+                </ul>
+                <div style="background: #f0fdf4; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #dcfce7;">
+                    <p style="color: #166534; font-weight: 600; margin: 0;">💡 Smart Pricing: The more fans join, the lower the cost per person!</p>
+                </div>
+                <button class="btn" onclick="showDemo('customer')">Request Artist + Pay Deposit</button>
+            </div>
+
+            <div class="feature-card">
+                <h2 class="feature-title">🏢 For Event Organizers</h2>
+                <p class="feature-text">Access guaranteed fan demand with committed customers. No more guessing - we provide data-driven insights and pre-paid commitments.</p>
+                <ul class="feature-list">
+                    <li>Guaranteed minimum attendance numbers</li>
+                    <li>Pre-collected deposits from committed fans</li>
+                    <li>Market demand analytics and insights</li>
+                    <li>Risk-free event planning and execution</li>
+                    <li>Scalable revenue model with partnerships</li>
+                </ul>
+                <div style="background: #eff6ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #dbeafe;">
+                    <p style="color: #1e40af; font-weight: 600; margin: 0;">📊 Data-Driven: Make decisions based on real fan commitment!</p>
+                </div>
+                <button class="btn btn-secondary" onclick="showDemo('organizer')">Organizer Portal</button>
+            </div>
+        </section>
+
+        <section class="process">
+            <h2 class="process-title">How Crowd2Stage Creates Value</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Crowd Requests</h3>
+                    <p class="step-text">Fans request their favorite artists for specific dates and locations with deposit commitment</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Secure Commitment</h3>
+                    <p class="step-text">Deposit system ensures real fan commitment and reduces no-shows significantly</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Reach Critical Mass</h3>
+                    <p class="step-text">When enough fans commit, we connect with artists and organizers to make it happen</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Live on Stage</h3>
+                    <p class="step-text">Artists perform live with guaranteed audience and revenue for all stakeholders</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="revenue">
+            <h2 class="revenue-title">💰 Multiple Revenue Streams</h2>
+            <div class="revenue-grid">
+                <div class="revenue-item">
+                    <div class="revenue-icon">🎫</div>
+                    <h3 class="revenue-item-title">Event Tickets</h3>
+                    <p class="revenue-item-text">5-10% platform fee on all ticket sales with guaranteed volume</p>
+                </div>
+                <div class="revenue-item">
+                    <div class="revenue-icon">🛍️</div>
+                    <h3 class="revenue-item-title">Merchandise</h3>
+                    <p class="revenue-item-text">15-25% commission on exclusive event merchandise and artist products</p>
+                </div>
+                <div class="revenue-item">
+                    <div class="revenue-icon">🤝</div>
+                    <h3 class="revenue-item-title">Promoter Partners</h3>
+                    <p class="revenue-item-text">Revenue sharing with Live Nation Asia, AEG, and IME Singapore</p>
+                </div>
+                <div class="revenue-item">
+                    <div class="revenue-icon">📊</div>
+                    <h3 class="revenue-item-title">Data Insights</h3>
+                    <p class="revenue-item-text">Market intelligence licensing to entertainment industry players</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2 class="cta-title">🚀 Powered by AI & Data</h2>
+            <p class="cta-text">Our AI analyzes fan demand patterns, predicts optimal pricing, and matches crowds with the perfect artists. We turn fan wishes into live stage experiences through smart aggregation.</p>
+            <div class="cta-buttons">
+                <a href="#" class="cta-btn" onclick="showDemo('events')">Browse Events</a>
+                <a href="#" class="cta-btn" onclick="showDemo('artists')">🎤 Artist Directory</a>
+                <a href="#" class="cta-btn" onclick="showDemo('merchandise')">🛍️ Merchandise</a>
+                <a href="#" class="cta-btn" onclick="showDemo('request')">🎯 Request Event</a>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p class="footer-title">Crowd2Stage Platform Demo</p>
+            <p>AI Business Competition Entry - Revolutionizing the entertainment industry by turning crowd demand into live stage performances</p>
+            <p style="margin-top: 20px; font-size: 0.9rem;">🌍 International Partnerships • 📊 AI-Powered Analytics • 💰 Multiple Revenue Streams • 🎯 Guaranteed Demand</p>
+        </footer>
+    </div>
+
+    <script>
+        function showDemo(section) {
+            const messages = {
+                customer: "🎯 Customer Demo: Multi-step form where fans request artists, select dates, and pay deposits to secure their spot in the crowd!",
+                organizer: "🏢 Organizer Demo: Dashboard showing aggregated fan demand, analytics, revenue projections, and partnership opportunities!",
+                events: "🎪 Events Demo: Browse current events building momentum with real-time crowd aggregation progress and ticket availability!",
+                artists: "🎤 Artists Demo: Directory of local and international artists with demand tracking, popularity metrics, and smart matching!",
+                merchandise: "🛍️ Merchandise Demo: Marketplace for exclusive event merchandise with pre-order capabilities and artist collaborations!",
+                request: "🎯 Request Demo: Complete process of requesting any artist for any location with deposit commitment and crowd building!"
+            };
+            
+            alert(messages[section] || "Demo feature coming soon! This showcases the Crowd2Stage platform capabilities.");
+        }
+
+        // Simple analytics
+        console.log('🚀 Crowd2Stage Platform Loaded Successfully');
+        console.log('📊 Ready for AI Business Competition Demo');
+        
+        // Mobile optimization check
+        if (window.innerWidth <= 768) {
+            console.log('📱 Mobile-optimized version loaded');
+        }
+    </script>
+</body>
+</html>

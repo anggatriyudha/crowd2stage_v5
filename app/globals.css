@@ -1,0 +1,480 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced mobile-first design with maximum contrast */
+:root {
+  --foreground-rgb: 17, 24, 39;
+  --background-start-rgb: 249, 250, 251;
+  --background-end-rgb: 255, 255, 255;
+  --card-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+  --card-shadow-hover: 0 8px 35px rgba(0, 0, 0, 0.18);
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #4B5563;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 249, 250, 251;
+    --background-start-rgb: 17, 24, 39;
+    --background-end-rgb: 31, 41, 55;
+    --text-primary: #F9FAFB;
+    --text-secondary: #E5E7EB;
+    --text-muted: #D1D5DB;
+  }
+}
+
+body {
+  color: #111827;
+  background: linear-gradient(
+      135deg,
+      #F9FAFB 0%,
+      #FFFFFF 100%
+    );
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* Enhanced container with better mobile spacing */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 2rem;
+  }
+}
+
+/* Enhanced card design with maximum contrast */
+.card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 1.5rem;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    border-width: 1px;
+  }
+}
+
+/* Enhanced button styles with maximum contrast and accessibility */
+.btn {
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  min-height: 48px;
+  line-height: 1.2;
+  letter-spacing: 0.025em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 640px) {
+  .btn {
+    padding: 1.125rem 1.5rem;
+    font-size: 1.05rem;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    min-height: 52px;
+    font-weight: 700;
+  }
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1E40AF 0%, #1D4ED8 50%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4);
+  border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1E40AF 50%, #1D4ED8 100%);
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #374151 0%, #4B5563 50%, #6B7280 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(75, 85, 99, 0.4);
+  border: 2px solid transparent;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #1F2937 0%, #374151 50%, #4B5563 100%);
+  box-shadow: 0 6px 20px rgba(75, 85, 99, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Enhanced gradient text with solid fallback for readability */
+.gradient-text {
+  /* Solid color fallback for better readability */
+  color: #1E40AF;
+  font-weight: 900;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Only apply gradient on larger screens where it's more readable */
+@media (min-width: 768px) {
+  .gradient-text {
+    background: linear-gradient(135deg, #1E40AF 0%, #7C3AED 30%, #DB2777 60%, #DC2626 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Maximum contrast typography for mobile */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.75rem !important;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-weight: 900 !important;
+    color: #111827 !important;
+  }
+  
+  h2 {
+    font-size: 1.875rem !important;
+    line-height: 1.2;
+    font-weight: 800 !important;
+    color: #111827 !important;
+    margin-bottom: 1rem;
+  }
+  
+  h3 {
+    font-size: 1.5rem !important;
+    line-height: 1.3;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin-bottom: 0.75rem;
+  }
+  
+  h4 {
+    font-size: 1.25rem !important;
+    line-height: 1.4;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    font-size: 1.05rem !important;
+    line-height: 1.7;
+    color: #374151 !important;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  
+  .text-sm {
+    font-size: 0.95rem !important;
+    line-height: 1.6;
+    color: #4B5563 !important;
+    font-weight: 500;
+  }
+  
+  .text-xs {
+    font-size: 0.875rem !important;
+    line-height: 1.5;
+    color: #4B5563 !important;
+    font-weight: 500;
+  }
+  
+  /* Ensure gradient text is solid on mobile */
+  .gradient-text {
+    color: #1E40AF !important;
+    background: none !important;
+    -webkit-text-fill-color: #1E40AF !important;
+  }
+}
+
+/* Desktop typography with high contrast */
+@media (min-width: 641px) {
+  h1 {
+    color: #111827 !important;
+    font-weight: 800 !important;
+  }
+  
+  h2 {
+    color: #111827 !important;
+    font-weight: 700 !important;
+  }
+  
+  h3 {
+    color: #111827 !important;
+    font-weight: 600 !important;
+  }
+  
+  h4 {
+    color: #111827 !important;
+    font-weight: 600 !important;
+  }
+  
+  p {
+    color: #374151 !important;
+    font-weight: 500;
+  }
+}
+
+/* Enhanced form inputs with maximum contrast */
+input, select, textarea {
+  border: 2px solid #D1D5DB;
+  border-radius: 10px;
+  padding: 1rem;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #FFFFFF;
+  color: #111827;
+  font-weight: 500;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2563EB;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  background: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  input, select, textarea {
+    padding: 1.125rem;
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-width: 2px;
+    font-weight: 600;
+  }
+}
+
+/* Enhanced labels with maximum contrast */
+label {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  label {
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+  }
+}
+
+/* Enhanced progress bars with high contrast */
+.progress-bar {
+  background: #E5E7EB;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 10px;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #2563EB 0%, #7C3AED 100%);
+  height: 10px;
+  border-radius: 12px;
+  transition: width 0.3s ease;
+}
+
+/* Better mobile grid layouts */
+@media (max-width: 768px) {
+  .grid {
+    gap: 1.25rem !important;
+  }
+  
+  .md\:grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .md\:grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
+  }
+  
+  .lg\:grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* Enhanced status badges with high contrast */
+.status-badge {
+  padding: 0.625rem 1.25rem;
+  border-radius: 25px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
+  border: 2px solid transparent;
+}
+
+/* Better mobile navigation */
+@media (max-width: 640px) {
+  nav {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  nav button {
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+}
+
+/* Enhanced color utilities for maximum contrast */
+.text-gray-900 {
+  color: #111827 !important;
+  font-weight: 600;
+}
+
+.text-gray-800 {
+  color: #1F2937 !important;
+  font-weight: 500;
+}
+
+.text-gray-700 {
+  color: #374151 !important;
+  font-weight: 500;
+}
+
+.text-gray-600 {
+  color: #4B5563 !important;
+  font-weight: 500;
+}
+
+.text-gray-500 {
+  color: #6B7280 !important;
+  font-weight: 500;
+}
+
+/* Enhanced background colors with better contrast */
+.bg-blue-50 {
+  background-color: #EFF6FF !important;
+  border: 1px solid #DBEAFE;
+}
+
+.bg-green-50 {
+  background-color: #F0FDF4 !important;
+  border: 1px solid #DCFCE7;
+}
+
+.bg-purple-50 {
+  background-color: #FAF5FF !important;
+  border: 1px solid #F3E8FF;
+}
+
+.bg-yellow-50 {
+  background-color: #FEFCE8 !important;
+  border: 1px solid #FEF3C7;
+}
+
+/* Enhanced text colors for colored backgrounds */
+.text-blue-800 {
+  color: #1E40AF !important;
+  font-weight: 600;
+}
+
+.text-green-800 {
+  color: #166534 !important;
+  font-weight: 600;
+}
+
+.text-purple-800 {
+  color: #6B21A8 !important;
+  font-weight: 600;
+}
+
+.text-yellow-800 {
+  color: #92400E !important;
+  font-weight: 600;
+}
+
+/* Enhanced shadows for better depth perception */
+.mobile-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+@media (min-width: 640px) {
+  .mobile-shadow {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Enhanced link styles */
+a {
+  color: #2563EB;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #1D4ED8;
+  text-decoration: underline;
+}
+
+/* Enhanced list styles */
+ul li {
+  color: #374151;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* Mobile-specific enhancements */
+@media (max-width: 640px) {
+  /* Ensure all text is readable on mobile */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Enhanced spacing for mobile */
+  .mb-4 {
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .mb-6 {
+    margin-bottom: 2rem !important;
+  }
+  
+  .mb-8 {
+    margin-bottom: 2.5rem !important;
+  }
+  
+  /* Better padding for mobile cards */
+  .p-4 {
+    padding: 1.5rem !important;
+  }
+  
+  .p-6 {
+    padding: 2rem !important;
+  }
+}
